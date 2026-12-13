@@ -17,3 +17,7 @@ Static, multi-page foundation website. Open `index.html` in a browser to view it
 - `assets/images/`: local copies of the foundation’s published photographs
 
 The donation and contact forms open the visitor’s email app. They do not process payments or send messages automatically; a server-side form/payment integration would be needed for that.
+
+## GitHub Pages
+
+The workflow in `.github/workflows/pages.yml` deploys the static site to GitHub Pages whenever changes are pushed to `main`. The project site URL is `https://gidepan.github.io/greenUnity/` after the first deployment completes.
