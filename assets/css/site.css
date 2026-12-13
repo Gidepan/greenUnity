@@ -37,7 +37,7 @@ h3 { font-size: 23px; line-height: 1.25; }
 .site-header { position: sticky; z-index: 20; top: 0; background: rgba(251, 250, 246, .97); border-bottom: 1px solid rgba(23, 74, 55, .08); backdrop-filter: blur(12px); }
 .header-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 0; color: var(--forest); text-decoration: none; }
-.brand-mark { width: 70px; height: 66px; display: block; border: 0; border-radius: 0; background: transparent url("../images/logo-trimmed.png?v=2") center / contain no-repeat; }
+.brand-mark { width: 70px; height: 66px; display: block; border: 0; border-radius: 0; background: transparent url("../images/logo-trimmed.png?v=3") center / contain no-repeat; }
 .brand-mark svg { display: none; }
 .brand-name { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 .nav { display: flex; align-items: center; justify-content: flex-end; gap: clamp(12px, 2vw, 25px); }
