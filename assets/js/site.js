@@ -1,6 +1,7 @@
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.nav');
-const languageDictionary = window.foundationSwahili || {};
+const swahiliDictionary = window.foundationSwahili || {};
+const germanDictionary = window.foundationGerman || {};
 const originalTextNodes = new WeakMap();
 const originalAttributes = new WeakMap();
 const translatableAttributes = ['aria-label', 'alt', 'title', 'placeholder'];
@@ -8,13 +9,16 @@ const originalDocumentTitle = document.title;
 let activeLanguage = 'en';
 
 try {
-  activeLanguage = localStorage.getItem('foundation-language') === 'sw' ? 'sw' : 'en';
+  const storedLanguage = localStorage.getItem('foundation-language');
+  activeLanguage = ['en', 'sw', 'de'].includes(storedLanguage) ? storedLanguage : 'en';
 } catch {
   activeLanguage = 'en';
 }
 
 function localizedText(englishText) {
-  return activeLanguage === 'sw' ? languageDictionary[englishText] || englishText : englishText;
+  if (activeLanguage === 'sw') return swahiliDictionary[englishText] || englishText;
+  if (activeLanguage === 'de') return germanDictionary[englishText] || englishText;
+  return englishText;
 }
 
 function createLanguageSwitch() {
@@ -25,12 +29,16 @@ function createLanguageSwitch() {
   languageSwitch.className = 'language-switch';
   languageSwitch.setAttribute('role', 'group');
 
-  for (const [language, label] of [['en', 'EN'], ['sw', 'SW']]) {
+  for (const [language, label] of [['en', 'EN'], ['sw', 'SW'], ['de', 'DE']]) {
     const languageButton = document.createElement('button');
     languageButton.type = 'button';
     languageButton.textContent = label;
     languageButton.dataset.language = language;
-    languageButton.setAttribute('aria-label', language === 'en' ? 'Switch to English' : 'Switch to Kiswahili');
+    languageButton.setAttribute('aria-label', {
+      en: 'Switch to English',
+      sw: 'Switch to Kiswahili',
+      de: 'Switch to German'
+    }[language]);
     languageButton.addEventListener('click', () => applyLanguage(language));
     languageSwitch.append(languageButton);
   }
@@ -39,7 +47,7 @@ function createLanguageSwitch() {
 }
 
 function applyLanguage(language) {
-  activeLanguage = language === 'sw' ? 'sw' : 'en';
+  activeLanguage = ['en', 'sw', 'de'].includes(language) ? language : 'en';
   document.documentElement.lang = activeLanguage;
 
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -76,7 +84,11 @@ function applyLanguage(language) {
   document.querySelectorAll('.language-switch button').forEach((button) => {
     const isActive = button.dataset.language === activeLanguage;
     button.setAttribute('aria-pressed', String(isActive));
-    button.setAttribute('aria-label', localizedText(button.dataset.language === 'en' ? 'Switch to English' : 'Switch to Kiswahili'));
+    button.setAttribute('aria-label', localizedText({
+      en: 'Switch to English',
+      sw: 'Switch to Kiswahili',
+      de: 'Switch to German'
+    }[button.dataset.language]));
   });
   const languageSwitch = document.querySelector('.language-switch');
   if (languageSwitch) languageSwitch.setAttribute('aria-label', localizedText('Select language'));
