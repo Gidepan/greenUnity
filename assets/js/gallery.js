@@ -38,17 +38,20 @@ let currentAuthMessage = '';
 
 function setGalleryStatus(message, tone = 'info') {
   currentGalleryMessage = message;
+  if (!galleryStatus) return;
   galleryStatus.textContent = translate(message);
   galleryStatus.dataset.galleryTone = tone;
 }
 
 function setAuthStatus(message, tone = 'info') {
   currentAuthMessage = message;
+  if (!authStatus) return;
   authStatus.textContent = translate(message);
   authStatus.dataset.galleryTone = tone;
 }
 
 function renderGallery() {
+  if (!galleryGrid) return;
   galleryGrid.replaceChildren();
 
   if (mediaEntries.length === 0) return;
@@ -118,6 +121,7 @@ async function loadGallery() {
 
 function showSignedOut() {
   currentUser = null;
+  if (!loginForm || !adminPanel) return;
   loginForm.hidden = false;
   adminPanel.hidden = true;
   renderGallery();
@@ -145,12 +149,14 @@ async function verifyAdmin(user) {
   }
 
   currentUser = user;
-  loginForm.hidden = true;
-  adminPanel.hidden = false;
+  if (loginForm && adminPanel) {
+    loginForm.hidden = true;
+    adminPanel.hidden = false;
+  }
   renderGallery();
 }
 
-loginForm.addEventListener('submit', async (event) => {
+loginForm?.addEventListener('submit', async (event) => {
   event.preventDefault();
   const submitButton = loginForm.querySelector('button[type="submit"]');
   submitButton.disabled = true;
@@ -175,7 +181,7 @@ loginForm.addEventListener('submit', async (event) => {
   }
 });
 
-signOutButton.addEventListener('click', async () => {
+signOutButton?.addEventListener('click', async () => {
   signOutButton.disabled = true;
   setAuthStatus('Signing out...');
 
@@ -191,7 +197,7 @@ signOutButton.addEventListener('click', async () => {
   }
 });
 
-uploadForm.addEventListener('submit', async (event) => {
+uploadForm?.addEventListener('submit', async (event) => {
   event.preventDefault();
   if (!currentUser) {
     setAuthStatus('Sign in with an administrator account to upload.', 'error');
@@ -307,9 +313,13 @@ async function initializeGallery() {
     return;
   }
 
-  loginForm.hidden = false;
-  setAuthStatus('Sign in with an administrator account to upload.');
+  if (loginForm) {
+    loginForm.hidden = false;
+    setAuthStatus('Sign in with an administrator account to upload.');
+  }
   await loadGallery();
+
+  if (!loginForm) return;
 
   try {
     const { data, error } = await supabase.auth.getSession();

@@ -10,6 +10,7 @@ Static, multi-page foundation website. Open `index.html` in a browser to view it
 - `impact.html`: published impact figures and approach
 - `get-involved.html`: volunteering, child sponsorship, partnerships, fundraising and updates
 - `gallery.html`: public photos and videos with administrator-only uploads
+- `admin.html`: administrator sign-in and gallery media management
 - `donate.html`: NMB Bank transfer details and WhatsApp contact
 - `contact.html`: contact details and enquiry form
 - `assets/css/site.css`: shared styling and responsive layouts
@@ -24,7 +25,7 @@ The donation and contact forms open the visitor’s email app. They do not proce
 
 ## Gallery setup
 
-The gallery uses the configured Supabase project for administrator sign-in, metadata and public image/video storage. The browser configuration contains only the Supabase project URL and public publishable key; never put a service-role/secret key in this website.
+The gallery uses the configured Supabase project for administrator sign-in, metadata and public image/video storage. Visitors view `gallery.html`; administrators use the **Admin panel** link in the footer to open `admin.html` and sign in before managing media. The browser configuration contains only the Supabase project URL and public publishable key; never put a service-role/secret key in this website.
 
 1. Create a Supabase project.
 2. The connected project URL and public publishable key are configured in `assets/js/gallery-config.js`. Keep only public browser keys here.

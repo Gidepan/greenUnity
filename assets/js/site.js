@@ -104,7 +104,20 @@ function applyLanguage(language) {
   window.dispatchEvent(new CustomEvent('foundation-language-change'));
 }
 
+function addAdminFooterLink() {
+  const footerBottom = document.querySelector('.footer-bottom');
+  if (!footerBottom || footerBottom.querySelector('a[href="admin.html"]')) return;
+
+  const paragraph = document.createElement('p');
+  const link = document.createElement('a');
+  link.href = 'admin.html';
+  link.textContent = 'Admin panel';
+  paragraph.append(link);
+  footerBottom.append(paragraph);
+}
+
 createLanguageSwitch();
+addAdminFooterLink();
 
 if (menuButton && navigation) {
   menuButton.addEventListener('click', () => {
