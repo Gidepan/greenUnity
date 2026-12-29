@@ -21,6 +21,8 @@ function localizedText(englishText) {
   return englishText;
 }
 
+window.foundationTranslate = localizedText;
+
 function createLanguageSwitch() {
   const header = document.querySelector('.header-inner');
   if (!header) return;
@@ -98,6 +100,8 @@ function applyLanguage(language) {
   } catch {
     // Language still works for the current page if storage is unavailable.
   }
+
+  window.dispatchEvent(new CustomEvent('foundation-language-change'));
 }
 
 createLanguageSwitch();

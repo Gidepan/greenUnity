@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174a37">
+  <meta name="description" content="Photos and videos from Green Unity Africa Foundation's community programs.">
+  <title>Gallery | Green Unity Africa Foundation</title>
+  <link rel="icon" type="image/png" href="assets/images/logo-trimmed.png?v=3">
+  <link rel="stylesheet" href="assets/css/site.css?v=4">
+  <script src="assets/js/translations.js?v=4" defer></script>
+  <script src="assets/js/site.js?v=4" defer></script>
+  <script type="module" src="assets/js/gallery.js"></script>
+</head>
+<body>
+  <div class="utility"><div class="wrap utility-inner"><p>Working together for a stronger, more united Africa</p><p><a href="mailto:info@greenunityafricafoundation.org">info@greenunityafricafoundation.org</a></p></div></div>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Green Unity Africa Foundation home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 26V13" stroke="#174a37" stroke-width="2" stroke-linecap="round"/><path d="M16 17C8 17 6 12 6 8c6 0 10 2 10 9Z" fill="#5e8e4d"/><path d="M16 21c8 0 10-5 10-9-6 0-10 2-10 9Z" fill="#f0b847"/><path d="M8 27h16" stroke="#174a37" stroke-width="2" stroke-linecap="round"/></svg></span><span class="brand-name">GREEN UNITY AFRICA<br>FOUNDATION</span></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="nav" id="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="programs.html">Programs</a><a href="impact.html">Impact</a><a href="get-involved.html">Get involved</a><a href="gallery.html" aria-current="page">Gallery</a><a href="contact.html">Contact</a><a class="nav-donate" href="donate.html">Donate</a></nav>
+  </div></header>
+  <main>
+    <section class="page-hero page-hero--single"><div class="wrap page-hero-inner"><p class="eyebrow">Our gallery</p><h1>Stories from our community.</h1><p>Browse photos and videos shared by Green Unity Africa Foundation.</p></div></section>
+    <section class="content-section"><div class="wrap gallery-layout">
+      <section aria-labelledby="gallery-heading">
+        <div class="gallery-heading"><h2 id="gallery-heading">Photos and videos</h2></div>
+        <p id="gallery-status" class="form-status" role="status" aria-live="polite">Loading gallery...</p>
+        <div id="gallery-grid" class="gallery-grid"></div>
+      </section>
+      <aside class="gallery-admin" aria-label="Gallery management">
+        <p class="eyebrow">Foundation team</p>
+        <p id="gallery-auth-status" class="form-status" role="status" aria-live="polite"></p>
+        <form id="gallery-login-form" hidden>
+          <h2>Administrator sign in</h2>
+          <div class="field"><label for="gallery-email">Email</label><input id="gallery-email" name="email" type="email" autocomplete="username" required></div>
+          <div class="field"><label for="gallery-password">Password</label><input id="gallery-password" name="password" type="password" autocomplete="current-password" required></div>
+          <button class="button button-primary" type="submit">Sign in</button>
+        </form>
+        <div id="gallery-admin-panel" hidden>
+          <h2>Upload photos and videos</h2>
+          <form id="gallery-upload-form">
+            <div class="field"><label for="gallery-title">Title</label><input id="gallery-title" name="title" maxlength="120" required></div>
+            <div class="field"><label for="gallery-caption">Caption (optional)</label><textarea id="gallery-caption" name="caption" maxlength="500"></textarea></div>
+            <div class="field"><label for="gallery-file">Choose an image or video</label><input id="gallery-file" name="file" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm" required></div>
+            <button class="button button-primary" type="submit">Upload</button>
+          </form>
+          <button id="gallery-sign-out" class="button button-quiet" type="button">Sign out</button>
+        </div>
+      </aside>
+    </div></section>
+  </main>
+  <footer><div class="wrap footer-main"><div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 26V13" stroke="#174a37" stroke-width="2" stroke-linecap="round"/><path d="M16 17C8 17 6 12 6 8c6 0 10 2 10 9Z" fill="#5e8e4d"/><path d="M16 21c8 0 10-5 10-9-6 0-10 2-10 9Z" fill="#f0b847"/><path d="M8 27h16" stroke="#174a37" stroke-width="2" stroke-linecap="round"/></svg></span><span class="brand-name">GREEN UNITY AFRICA<br>FOUNDATION</span></a><p>Working with communities to protect children, support families and create a more hopeful future across Africa.</p></div><div class="footer-col"><h2>Explore</h2><p><a href="about.html">About us</a></p><p><a href="programs.html">Our programs</a></p><p><a href="impact.html">Our impact</a></p><p><a href="gallery.html">Gallery</a></p><p><a href="contact.html">Contact</a></p></div><div class="footer-col"><h2>Get involved</h2><p><a href="donate.html">Donate</a></p><p><a href="get-involved.html#volunteer">Volunteer</a></p><p><a href="get-involved.html#sponsor">Sponsor a child</a></p><p><a href="get-involved.html#partner">Become a partner</a></p><p><a href="get-involved.html#fundraise">Fundraise</a></p></div><div class="footer-col"><h2>Contact</h2><p>P.O. Box 15822<br>Meru, Arusha, Tanzania</p><p><a href="tel:+255695208914">+255 695 208 914</a></p><p><a href="mailto:info@greenunityafricafoundation.org">info@greenunityafricafoundation.org</a></p><p><a href="https://wa.me/255695208914">WhatsApp us</a></p></div></div><div class="wrap footer-bottom"><p>© <span data-year>2026</span> Green Unity Africa Foundation</p><p>United to uplift lives.</p></div></footer>
+</body>
+</html>
