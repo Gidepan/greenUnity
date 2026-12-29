@@ -33,7 +33,6 @@ let supabase;
 let currentUser = null;
 let mediaEntries = [];
 let galleryConfigured = false;
-let galleryLoadFailed = false;
 let currentGalleryMessage = 'Loading gallery...';
 let currentAuthMessage = '';
 
@@ -52,14 +51,7 @@ function setAuthStatus(message, tone = 'info') {
 function renderGallery() {
   galleryGrid.replaceChildren();
 
-  if (mediaEntries.length === 0) {
-    if (galleryLoadFailed) return;
-    const emptyMessage = document.createElement('p');
-    emptyMessage.className = 'gallery-empty';
-    emptyMessage.textContent = translate('No photos or videos have been added yet.');
-    galleryGrid.append(emptyMessage);
-    return;
-  }
+  if (mediaEntries.length === 0) return;
 
   for (const item of mediaEntries) {
     const card = document.createElement('article');
@@ -112,13 +104,11 @@ async function loadGallery() {
 
     if (error) throw new Error(error.message);
 
-    galleryLoadFailed = false;
     mediaEntries = data;
     renderGallery();
     setGalleryStatus(data.length === 0 ? 'No photos or videos have been added yet.' : 'Gallery loaded.');
     return true;
   } catch (error) {
-    galleryLoadFailed = true;
     mediaEntries = [];
     renderGallery();
     setGalleryStatus(`Gallery could not be loaded: ${error.message}`, 'error');
